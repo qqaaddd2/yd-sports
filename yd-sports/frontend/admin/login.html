@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>英动体育管理后台 - 登录</title>
+
+  <!-- TailwindCSS & FontAwesome -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #22c55e, #15803d);
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    }
+
+    .login-card {
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .form-input {
+      transition: all 0.25s ease;
+    }
+
+    .form-input:focus {
+      border-color: #16a34a;
+      box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.25);
+    }
+
+    .btn-login {
+      transition: all 0.25s ease;
+    }
+
+    .btn-login:hover {
+      background-color: #15803d;
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+
+<body class="flex items-center justify-center min-h-screen">
+  <!-- 登录面板 -->
+  <div
+    class="login-card bg-white shadow-2xl rounded-2xl w-full max-w-md p-8 mx-4"
+  >
+    <div class="text-center mb-8">
+      <div class="flex justify-center mb-3">
+        <i class="fa-solid fa-dumbbell text-green-600 text-4xl"></i>
+      </div>
+      <h1 class="text-2xl font-bold text-gray-800 mb-1">
+        英动体育管理后台
+      </h1>
+      <p class="text-gray-500 text-sm">登录以进入系统管理界面</p>
+    </div>
+
+    <!-- 登录表单 -->
+    <form id="loginForm" class="space-y-6">
+      <div>
+        <label
+          for="username"
+          class="block text-sm font-medium text-gray-700 mb-1"
+          >账号</label
+        >
+        <div class="relative">
+          <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="请输入管理员账号"
+            required
+            class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none"
+            value="胡继英2025"
+          />
+          <i
+            class="fa-solid fa-user absolute right-4 top-3.5 text-gray-400"
+          ></i>
+        </div>
+      </div>
+
+      <div>
+        <label
+          for="password"
+          class="block text-sm font-medium text-gray-700 mb-1"
+          >密码</label
+        >
+        <div class="relative">
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="请输入密码"
+            required
+            class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none"
+            value="hujiying2025"
+          />
+          <i
+            class="fa-solid fa-lock absolute right-4 top-3.5 text-gray-400"
+          ></i>
+        </div>
+      </div>
+
+      <button
+        type="submit"
+        id="loginBtn"
+        class="btn-login w-full bg-green-600 text-white py-3 rounded-lg font-semibold text-lg flex justify-center items-center"
+      >
+        <i class="fa-solid fa-right-to-bracket mr-2"></i> 登录系统
+      </button>
+    </form>
+
+    <!-- 登录状态提示 -->
+    <p
+      id="loginMessage"
+      class="text-center text-sm text-red-500 mt-4 hidden"
+    ></p>
+  </div>
+
+  <!-- JS逻辑 -->
+  <script>
+    const API_BASE_URL = "http://aliyun.jianghao.xyz:3001/api";
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("loginForm");
+      const loginMsg = document.getElementById("loginMessage");
+      const loginBtn = document.getElementById("loginBtn");
+
+      // 如果已登录，直接跳转
+      const token = localStorage.getItem("yd_sports_admin_token");
+      if (token) {
+        window.location.href = "index.html";
+        return;
+      }
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const username = document.getElementById("username").value.trim();
+        const password = document.getElementById("password").value.trim();
+
+        loginBtn.disabled = true;
+        loginBtn.innerHTML =
+          '<i class="fa-solid fa-spinner fa-spin mr-2"></i> 登录中...';
+        loginMsg.classList.add("hidden");
+
+        try {
+          const res = await fetch(`${API_BASE_URL}/admin/login`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password }),
+          });
+
+          const data = await res.json();
+
+          if (data.code === 200 && data.token) {
+            // 保存登录信息
+            localStorage.setItem("yd_sports_admin_token", data.token);
+            localStorage.setItem(
+              "yd_sports_admin_info",
+              JSON.stringify(data.data)
+            );
+
+            // 跳转后台首页
+            window.location.href = "index.html";
+          } else {
+            loginMsg.textContent = data.msg || "登录失败，请检查账号或密码！";
+            loginMsg.classList.remove("hidden");
+          }
+        } catch (error) {
+          console.error("登录请求失败：", error);
+          loginMsg.textContent = "服务器连接异常，请稍后重试！";
+          loginMsg.classList.remove("hidden");
+        } finally {
+          loginBtn.disabled = false;
+          loginBtn.innerHTML =
+            '<i class="fa-solid fa-right-to-bracket mr-2"></i> 登录系统';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

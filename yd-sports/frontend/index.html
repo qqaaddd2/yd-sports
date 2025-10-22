@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>英动上门体育 - 专业上门体育教学服务</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome 图标 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* 滚动条美化 */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #16a34a; border-radius: 3px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+
+    /* 通用动画 */
+    .transition-base { transition: all 0.3s ease; }
+
+    /* 隐藏滚动条（用于横向滚动容器） */
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+  <!-- ========== 1. 导航栏 ========== -->
+  <header class="fixed top-0 left-0 right-0 bg-white/90 backdrop-blur-sm shadow-sm z-50">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+      <a href="#" class="text-2xl font-bold text-green-600 flex items-center">
+        <i class="fa-solid fa-dumbbell mr-2"></i>英动上门体育
+      </a>
+      <nav class="hidden md:flex space-x-8">
+        <a href="#course" class="hover:text-green-600 transition-colors">核心课程</a>
+        <a href="#advantage" class="hover:text-green-600 transition-colors">我们的优势</a>
+        <a href="#coach" class="hover:text-green-600 transition-colors">师资团队</a>
+        <a href="#comment" class="hover:text-green-600 transition-colors">学员评价</a>
+        <a href="#faq" class="hover:text-green-600 transition-colors">常见问题</a>
+      </nav>
+      <a href="#reserve" class="bg-green-600 text-white px-4 py-2 rounded-full hover:bg-green-700 transition-colors">
+        立即预约体验
+      </a>
+      <button class="md:hidden text-gray-700" id="menuBtn">
+        <i class="fa-solid fa-bars text-xl"></i>
+      </button>
+    </div>
+
+    <!-- 移动端菜单 -->
+    <div class="md:hidden hidden bg-white shadow-md absolute w-full" id="mobileMenu">
+      <div class="container mx-auto px-4 py-3 flex flex-col space-y-4">
+        <a href="#course" class="py-2 hover:text-green-600 transition-colors">核心课程</a>
+        <a href="#advantage" class="py-2 hover:text-green-600 transition-colors">我们的优势</a>
+        <a href="#coach" class="py-2 hover:text-green-600 transition-colors">师资团队</a>
+        <a href="#comment" class="py-2 hover:text-green-600 transition-colors">学员评价</a>
+        <a href="#faq" class="py-2 hover:text-green-600 transition-colors">常见问题</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== 2. 英雄区 Banner ========== -->
+  <section class="pt-24 md:pt-0 md:h-screen flex items-center bg-gradient-to-br from-green-50 to-blue-50">
+    <div class="container mx-auto px-4 py-16 md:py-0 flex flex-col md:flex-row items-center">
+      <div class="md:w-1/2 mb-10 md:mb-0">
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-4">
+          专业教练 <span class="text-green-600">上门教学</span>，让运动更高效
+        </h1>
+        <p class="text-lg text-gray-600 mb-8 max-w-lg">
+          针对6-18岁青少年，提供篮球、足球、中考体育等定制化上门教学服务，节省通勤时间，专注运动提升。
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#reserve" class="bg-green-600 text-white px-6 py-3 rounded-full hover:bg-green-700 transition-colors text-lg">
+            免费预约体验课
+          </a>
+          <a href="#course" class="border-2 border-green-600 text-green-600 px-6 py-3 rounded-full hover:bg-green-50 transition-colors text-lg">
+            查看课程详情
+          </a>
+        </div>
+      </div>
+
+      <div class="md:w-1/2">
+        <img src="https://picsum.photos/600/400?random=10" alt="上门体育教学" class="rounded-2xl shadow-xl w-full hover:shadow-2xl transition-shadow">
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 3. 核心课程 ========== -->
+  <section id="course" class="py-20 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">核心课程与服务</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">根据学员年龄、运动基础和目标，定制专属教学方案</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="courseList">
+        <div class="col-span-full text-center py-10">
+          <i class="fa-solid fa-spinner fa-spin text-3xl text-green-600 mb-4"></i>
+          <p class="text-gray-500">课程数据加载中...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 4. 我们的优势 ========== -->
+  <section id="advantage" class="py-20 bg-gray-50">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">我们的优势</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">3大核心优势，为学员提供高效、安全、便捷的运动体验</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="advantageList">
+        <div class="col-span-full text-center py-10">
+          <i class="fa-solid fa-spinner fa-spin text-3xl text-green-600 mb-4"></i>
+          <p class="text-gray-500">优势数据加载中...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 5. 师资团队 ========== -->
+  <section id="coach" class="py-20 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">专业师资团队</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">教练均持证上岗，平均教学经验5年以上</p>
+      </div>
+      <div class="relative overflow-hidden" id="coachContainer">
+        <button class="absolute left-0 top-1/2 -translate-y-1/2 bg-white/80 shadow-md w-10 h-10 rounded-full flex items-center justify-center z-10 hover:bg-white" id="coachPrev">
+          <i class="fa-solid fa-chevron-left text-green-600"></i>
+        </button>
+        <div class="flex space-x-6 py-4 overflow-x-auto scrollbar-hide" id="coachList">
+          <div class="min-w-[200px] text-center py-10">
+            <i class="fa-solid fa-spinner fa-spin text-3xl text-green-600 mb-4"></i>
+            <p class="text-gray-500">师资数据加载中...</p>
+          </div>
+        </div>
+        <button class="absolute right-0 top-1/2 -translate-y-1/2 bg-white/80 shadow-md w-10 h-10 rounded-full flex items-center justify-center z-10 hover:bg-white" id="coachNext">
+          <i class="fa-solid fa-chevron-right text-green-600"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 6. 学员评价 ========== -->
+  <section id="comment" class="py-20 bg-green-50">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">学员与家长的声音</h2>
+      </div>
+      <div class="relative overflow-hidden">
+        <button class="absolute left-0 top-1/2 -translate-y-1/2 bg-white/80 shadow-md w-10 h-10 rounded-full flex items-center justify-center z-10 hover:bg-white" id="commentPrev">
+          <i class="fa-solid fa-chevron-left text-green-600"></i>
+        </button>
+        <div class="flex space-x-6 py-8 overflow-x-auto scrollbar-hide" id="commentList">
+          <div class="min-w-[300px] text-center py-10">
+            <i class="fa-solid fa-spinner fa-spin text-3xl text-green-600 mb-4"></i>
+            <p class="text-gray-500">评价数据加载中...</p>
+          </div>
+        </div>
+        <button class="absolute right-0 top-1/2 -translate-y-1/2 bg-white/80 shadow-md w-10 h-10 rounded-full flex items-center justify-center z-10 hover:bg-white" id="commentNext">
+          <i class="fa-solid fa-chevron-right text-green-600"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 7. 常见问题（FAQ） ========== -->
+  <section id="faq" class="py-20 bg-white">
+    <div class="container mx-auto px-4 max-w-3xl">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">常见问题</h2>
+      </div>
+      <div class="space-y-4" id="faqList">
+        <div class="text-center py-10">
+          <i class="fa-solid fa-spinner fa-spin text-3xl text-green-600 mb-4"></i>
+          <p class="text-gray-500">FAQ数据加载中...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 8. 预约表单 ========== -->
+  <section id="reserve" class="py-20 bg-gradient-to-br from-green-600 to-green-800 text-white">
+    <div class="container mx-auto px-4 max-w-4xl">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">立即预约免费体验课</h2>
+        <p class="text-lg opacity-90 max-w-2xl mx-auto">填写下方表单，我们将在24小时内安排教练与您联系</p>
+      </div>
+      <div class="bg-white rounded-2xl shadow-2xl p-8 md:p-10 text-gray-800">
+        <form id="reserveForm" class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">姓名 *</label>
+              <input type="text" id="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">联系电话 *</label>
+              <input type="tel" id="phone" required maxlength="11" class="w-full px-4 py-3 border border-gray-300 rounded-lg">
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">意向课程</label>
+            <select id="courseSelect" class="w-full px-4 py-3 border border-gray-300 rounded-lg">
+              <option value="">请选择意向课程</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">期望体验日期</label>
+            <input type="date" id="reserveDate" class="w-full px-4 py-3 border border-gray-300 rounded-lg">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">备注</label>
+            <textarea id="note" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg"></textarea>
+          </div>
+          <button type="submit" class="w-full bg-green-600 text-white py-4 rounded-lg font-medium hover:bg-green-700 transition-colors flex items-center justify-center">
+            <i class="fa-solid fa-paper-plane mr-2"></i> 提交预约
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 9. 页脚 ========== -->
+  <footer class="bg-gray-900 text-white py-10 text-center text-sm">
+    © 2025 英动上门体育 | 技术支持：助飞体育
+  </footer>
+
+  <!-- 弹窗 -->
+  <div class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden" id="successModal">
+    <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4 text-center">
+      <div class="text-green-600 text-5xl mb-4">
+        <i class="fa-solid fa-check-circle"></i>
+      </div>
+      <h3 class="text-2xl font-bold mb-2">预约提交成功！</h3>
+      <p class="text-gray-600 mb-6">我们将在24小时内与您联系，请保持电话畅通~</p>
+      <button id="closeModal" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition-colors">
+        确定
+      </button>
+    </div>
+  </div>
+
+  <!-- 逻辑脚本 -->
+  <script src="./js/index.js"></script>
+</body>
+</html>

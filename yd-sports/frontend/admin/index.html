@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>英动体育管理后台 - 控制台首页</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* 侧边栏样式 */
+    .sidebar {
+      transition: width 0.3s ease;
+      width: 16rem;
+    }
+    .sidebar-collapsed {
+      width: 64px !important;
+    }
+    .sidebar-menu-text {
+      transition: opacity 0.2s ease;
+    }
+    .sidebar-collapsed .sidebar-menu-text {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .main-content {
+      transition: margin-left 0.3s ease;
+      margin-left: 16rem;
+    }
+    .sidebar-collapsed + .main-content {
+      margin-left: 64px !important;
+    }
+    .sidebar-menu-item.active {
+      background-color: rgba(22, 163, 74, 0.1);
+      border-left: 3px solid #16a34a;
+      color: #16a34a;
+    }
+    .modal {
+      animation: fadeIn 0.3s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body class="bg-gray-50 font-sans text-gray-800 overflow-hidden h-screen flex flex-col">
+  <div class="flex flex-1 overflow-hidden">
+
+    <!-- ========== 侧边栏 ========== -->
+    <aside id="sidebar" class="sidebar bg-white shadow-md flex-shrink-0 overflow-y-auto">
+      <div class="p-4 border-b flex items-center justify-between">
+        <div class="flex items-center">
+          <i class="fa-solid fa-dumbbell text-2xl text-green-600 mr-2"></i>
+          <span class="text-xl font-bold sidebar-menu-text">英动管理后台</span>
+        </div>
+        <button id="toggleSidebar" class="p-1.5 rounded hover:bg-gray-100">
+          <i class="fa-solid fa-bars-staggered sidebar-menu-text"></i>
+        </button>
+      </div>
+
+      <nav class="p-2">
+        <p class="text-xs text-gray-500 px-3 mt-4 mb-2 uppercase sidebar-menu-text">数据管理</p>
+        <a href="index.html" class="sidebar-menu-item active flex items-center px-3 py-2.5 rounded mb-1 text-gray-700 hover:bg-gray-100">
+          <i class="fa-solid fa-tachometer-alt mr-3"></i>
+          <span class="sidebar-menu-text">控制台首页</span>
+        </a>
+        <a href="coach.html" class="sidebar-menu-item flex items-center px-3 py-2.5 rounded mb-1 text-gray-700 hover:bg-gray-100">
+          <i class="fa-solid fa-user-tie mr-3"></i>
+          <span class="sidebar-menu-text">师资团队管理</span>
+        </a>
+        <a href="course.html" class="sidebar-menu-item flex items-center px-3 py-2.5 rounded mb-1 text-gray-700 hover:bg-gray-100">
+          <i class="fa-solid fa-book-open mr-3"></i>
+          <span class="sidebar-menu-text">课程管理</span>
+        </a>
+        <a href="advantage.html" class="sidebar-menu-item flex items-center px-3 py-2.5 rounded mb-1 text-gray-700 hover:bg-gray-100">
+          <i class="fa-solid fa-star mr-3"></i>
+          <span class="sidebar-menu-text">优势管理</span>
+        </a>
+        <a href="comment.html" class="sidebar-menu-item flex items-center px-3 py-2.5 rounded mb-1 text-gray-700 hover:bg-gray-100">
+          <i class="fa-solid fa-comments mr-3"></i>
+          <span class="sidebar-menu-text">学员评价管理</span>
+        </a>
+        <a href="faq.html" class="sidebar-menu-item flex items-center px-3 py-2.5 rounded mb-1 text-gray-700 hover:bg-gray-100">
+          <i class="fa-solid fa-circle-question mr-3"></i>
+          <span class="sidebar-menu-text">常见问题管理</span>
+        </a>
+        <a href="reservation.html" class="sidebar-menu-item flex items-center px-3 py-2.5 rounded mb-1 text-gray-700 hover:bg-gray-100">
+          <i class="fa-solid fa-calendar-check mr-3"></i>
+          <span class="sidebar-menu-text">预约记录管理</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- ========== 主内容区 ========== -->
+    <main class="main-content flex-1 overflow-y-auto bg-gray-50">
+      <!-- 顶部栏 -->
+      <header class="bg-white shadow-sm sticky top-0 z-10">
+        <div class="px-6 py-3 flex justify-between items-center">
+          <div class="flex items-center text-gray-600">
+            <i class="fa-solid fa-home mr-2"></i>
+            <span>首页</span>
+          </div>
+          <div class="flex items-center space-x-4">
+            <span class="text-gray-600 text-sm">管理员：胡继英2025</span>
+            <button id="logoutBtn" class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600 transition">
+              退出登录
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- 控制台数据 -->
+      <section class="p-6 space-y-8">
+        <!-- 标题 -->
+        <div class="flex justify-between items-center">
+          <h1 class="text-2xl font-bold text-gray-800">控制台总览</h1>
+        </div>
+
+        <!-- 统计卡片 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-white rounded-xl shadow p-6 flex items-center">
+            <div class="p-3 bg-green-100 rounded-full text-green-600 mr-4">
+              <i class="fa-solid fa-user-tie text-2xl"></i>
+            </div>
+            <div>
+              <p class="text-gray-500 text-sm">教练数量</p>
+              <h3 class="text-xl font-bold" id="statCoach">0</h3>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl shadow p-6 flex items-center">
+            <div class="p-3 bg-blue-100 rounded-full text-blue-600 mr-4">
+              <i class="fa-solid fa-book-open text-2xl"></i>
+            </div>
+            <div>
+              <p class="text-gray-500 text-sm">课程数量</p>
+              <h3 class="text-xl font-bold" id="statCourse">0</h3>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl shadow p-6 flex items-center">
+            <div class="p-3 bg-yellow-100 rounded-full text-yellow-600 mr-4">
+              <i class="fa-solid fa-star text-2xl"></i>
+            </div>
+            <div>
+              <p class="text-gray-500 text-sm">优势项</p>
+              <h3 class="text-xl font-bold" id="statAdvantage">0</h3>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl shadow p-6 flex items-center">
+            <div class="p-3 bg-pink-100 rounded-full text-pink-600 mr-4">
+              <i class="fa-solid fa-calendar-check text-2xl"></i>
+            </div>
+            <div>
+              <p class="text-gray-500 text-sm">总预约</p>
+              <h3 class="text-xl font-bold" id="statReservation">0</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- 最新预约列表 -->
+        <div class="bg-white rounded-xl shadow overflow-hidden">
+          <div class="p-4 border-b flex justify-between items-center">
+            <h2 class="text-lg font-bold">最新预约</h2>
+            <a href="reservation.html" class="text-green-600 text-sm hover:underline">查看更多</a>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+              <thead class="bg-gray-50">
+                <tr>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">姓名</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">电话</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">课程</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">预约日期</th>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">备注</th>
+                </tr>
+              </thead>
+              <tbody id="latestReservation" class="bg-white divide-y divide-gray-100">
+                <tr>
+                  <td colspan="5" class="px-6 py-10 text-center text-gray-500">
+                    <i class="fa-solid fa-spinner fa-spin mr-2"></i> 加载中...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- JS -->
+  <script>
+    const API_BASE_URL = 'http://aliyun.jianghao.xyz:3001/api';
+    const token = localStorage.getItem('yd_sports_admin_token');
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadDashboard();
+      initSidebar();
+      initLogout();
+    });
+
+    // 加载控制台数据
+    function loadDashboard() {
+      Promise.all([
+        fetch(`${API_BASE_URL}/coach/list`, { headers: { Authorization: \`Bearer \${token}\` }}).then(r => r.json()),
+        fetch(`${API_BASE_URL}/course/list`, { headers: { Authorization: \`Bearer \${token}\` }}).then(r => r.json()),
+        fetch(`${API_BASE_URL}/advantage/list`, { headers: { Authorization: \`Bearer \${token}\` }}).then(r => r.json()),
+        fetch(`${API_BASE_URL}/reservation/list`, { headers: { Authorization: \`Bearer \${token}\` }}).then(r => r.json())
+      ]).then(([coaches, courses, advantages, reservations]) => {
+        document.getElementById('statCoach').textContent = coaches.data?.length || 0;
+        document.getElementById('statCourse').textContent = courses.data?.length || 0;
+        document.getElementById('statAdvantage').textContent = advantages.data?.length || 0;
+        document.getElementById('statReservation').textContent = reservations.data?.length || 0;
+
+        // 最新预约
+        const tbody = document.getElementById('latestReservation');
+        tbody.innerHTML = '';
+        (reservations.data || []).slice(0, 5).forEach(r => {
+          tbody.innerHTML += \`
+            <tr>
+              <td class="px-6 py-4">\${r.name}</td>
+              <td class="px-6 py-4">\${r.phone}</td>
+              <td class="px-6 py-4">\${r.course_name || '-'}</td>
+              <td class="px-6 py-4">\${r.reserve_date || '-'}</td>
+              <td class="px-6 py-4 text-gray-500">\${r.note || ''}</td>
+            </tr>\`;
+        });
+      });
+    }
+
+    // 侧边栏折叠
+    function initSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const toggleBtn = document.getElementById('toggleSidebar');
+      toggleBtn.addEventListener('click', () => {
+        sidebar.classList.toggle('sidebar-collapsed');
+        document.querySelector('.main-content').classList.toggle('ml-16');
+      });
+    }
+
+    // 退出登录
+    function initLogout() {
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        localStorage.removeItem('yd_sports_admin_token');
+        window.location.href = 'login.html';
+      });
+    }
+  </script>
+</body>
+</html>

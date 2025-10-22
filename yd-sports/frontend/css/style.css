@@ -1,0 +1,195 @@
+/* ==============================
+   英动上门体育 官网样式文件
+   版本：v1.0
+   说明：配合 TailwindCSS 使用，用于补充交互与细节动画
+   ============================== */
+
+/* ---- 全局 ---- */
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  background-color: #f9fafb;
+  color: #1f2937;
+}
+
+/* ---- 滚动条 ---- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background-color: #16a34a;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: #15803d;
+}
+::-webkit-scrollbar-track {
+  background-color: #e5e7eb;
+}
+
+/* ---- 动画通用类 ---- */
+.transition-base {
+  transition: all 0.3s ease-in-out;
+}
+.fade-in {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeIn 0.5s forwards;
+}
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---- 导航栏 ---- */
+header {
+  transition: background-color 0.3s ease;
+}
+header.scrolled {
+  background-color: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 1px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* ---- Banner ---- */
+section.hero {
+  background: linear-gradient(135deg, #f0fdf4 0%, #d1fae5 100%);
+}
+.hero img {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.hero img:hover {
+  transform: scale(1.02);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* ---- 课程卡片 ---- */
+#courseList .course-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+#courseList .course-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.08);
+}
+#courseList img {
+  border-radius: 0.75rem 0.75rem 0 0;
+}
+
+/* ---- 优势卡片 ---- */
+#advantageList > div {
+  background-color: #ffffff;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+#advantageList > div:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.06);
+}
+
+/* ---- 师资卡片 ---- */
+#coachList > div {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+#coachList > div:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.06);
+}
+
+/* ---- 学员评价 ---- */
+#commentList > div {
+  transition: transform 0.3s ease;
+}
+#commentList > div:hover {
+  transform: translateY(-3px);
+}
+
+/* ---- FAQ 折叠效果 ---- */
+.faq-btn {
+  background-color: #ffffff;
+  transition: background-color 0.3s ease;
+}
+.faq-btn:hover {
+  background-color: #f3f4f6;
+}
+.faq-btn i {
+  transition: transform 0.3s ease;
+}
+.faq-btn i.rotate-180 {
+  transform: rotate(180deg);
+}
+
+/* ---- 预约表单 ---- */
+#reserveForm input,
+#reserveForm select,
+#reserveForm textarea {
+  outline: none;
+  border: 1px solid #d1d5db;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+#reserveForm input:focus,
+#reserveForm select:focus,
+#reserveForm textarea:focus {
+  border-color: #16a34a;
+  box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.25);
+}
+
+/* ---- 提交按钮 ---- */
+#reserveForm button {
+  font-weight: 600;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+#reserveForm button:hover {
+  background-color: #15803d;
+  transform: translateY(-2px);
+}
+
+/* ---- 弹窗 ---- */
+#successModal .fa-check-circle {
+  animation: popIn 0.4s ease;
+}
+@keyframes popIn {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ---- 移动端优化 ---- */
+@media (max-width: 768px) {
+  header .container {
+    padding: 0.5rem 1rem;
+  }
+  #courseList {
+    grid-template-columns: 1fr;
+  }
+  #advantageList {
+    grid-template-columns: 1fr;
+  }
+  #coachList > div {
+    min-width: 180px;
+  }
+  #commentList > div {
+    min-width: 260px;
+  }
+}
+
+/* ---- 页脚 ---- */
+footer {
+  background-color: #111827;
+  color: #9ca3af;
+  text-align: center;
+}
+footer a {
+  color: #9ca3af;
+  transition: color 0.3s ease;
+}
+footer a:hover {
+  color: #10b981;
+}
